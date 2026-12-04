@@ -72,6 +72,6 @@ jobs:
       working-directory: .github/workflows
       run: cat Test.log
 
-    - name: check failed test
+    - name: check test result
       working-directory: .github/workflows
-      run: if grep ".   Failed" Test.log; then return 1; fi
+      run: grep -q "100% tests passed" Test.log
